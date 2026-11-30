@@ -21,6 +21,8 @@ def upgrade() -> None:
         sa.Column("id", sa.BigInteger(), primary_key=True),
         sa.Column("batch_number", sa.Integer(), nullable=False),
         sa.Column("status", sa.String(length=50), nullable=False),
+        sa.Column("duplicate_count", sa.Integer(), nullable=False, server_default="0"),
+        sa.Column("invalid_url_count", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("total_urls", sa.Integer(), nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("processing_started_at", sa.DateTime(timezone=True)),

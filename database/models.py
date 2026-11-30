@@ -98,6 +98,8 @@ class CrawlerInstance(Base):
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
     status: Mapped[str] = mapped_column(String(50), nullable=False, default="active")
+    duplicate_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    invalid_url_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
 
 
 class VerificationRecord(Base):

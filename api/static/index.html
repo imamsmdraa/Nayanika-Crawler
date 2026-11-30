@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IndoWeb Hunter</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">IH</div>
+      <div>
+        <strong>IndoWeb Hunter</strong>
+        <small>Public Intelligence</small>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-page="overview">Overview</button>
+      <button class="nav-item" data-page="urls">URL Explorer</button>
+      <button class="nav-item" data-page="batches">Batches</button>
+      <button class="nav-item" data-page="crawlers">Crawler Monitoring</button>
+      <button class="nav-item" data-page="verification">Human Verification</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Dashboard operasional</p>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <span id="api-status" class="status status-neutral">Memeriksa API</span>
+    </header>
+
+    <details class="architecture">
+      <summary>Diagram Alur Sistem</summary>
+      <div class="flow-diagram" aria-label="Diagram alur IndoWeb Hunter">
+        <div class="flow-row">
+          <span class="flow-node">Crawler Anggota 1</span>
+          <span class="flow-node">Crawler Anggota 2</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node primary-node">Central URL Collector API</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Normalisasi + Validasi</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node">PostgreSQL + Unique Constraint</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Batch Manager 1.000 URL</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">CSV Export</span>
+          <span class="flow-node">Dashboard Monitoring</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node">Human Verification</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Submission Queue</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Manual Submission</span>
+        </div>
+      </div>
+    </details>
+
+    <section id="overview-page" class="page">
+      <div class="warning">
+        Hasil klasifikasi bersifat indikatif dan harus diverifikasi oleh manusia sebelum digunakan atau dilaporkan.
+      </div>
+      <div id="stats" class="stats-grid"></div>
+    </section>
+
+    <section id="urls-page" class="page hidden">
+      <div class="toolbar">
+        <input id="url-search" type="search" placeholder="Cari URL...">
+        <input id="crawler-filter" type="text" placeholder="Crawler ID">
+        <select id="status-filter">
+          <option value="">Semua status</option>
+          <option value="pending">pending</option>
+          <option value="assigned">assigned</option>
+          <option value="exported">exported</option>
+        </select>
+        <button id="url-refresh" class="primary">Cari</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>URL</th><th>Domain</th><th>Crawler</th>
+              <th>Kategori</th><th>Status</th><th>Ditemukan</th>
+            </tr>
+          </thead>
+          <tbody id="url-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="batches-page" class="page hidden">
+      <button id="process-batches" class="primary">Proses Batch 1.000 URL</button>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Batch</th><th>Status</th><th>Jumlah</th><th>Dibuat</th><th>Export</th><th>Aksi</th></tr></thead>
+          <tbody id="batch-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="verification-page" class="page hidden">
+      <form id="verification-form" class="verification-form">
+        <input id="verification-url-id" type="number" min="1" placeholder="Collected URL ID" required>
+        <select id="verification-status">
+          <option value="pending">pending</option>
+          <option value="verified">verified</option>
+          <option value="rejected">rejected</option>
+          <option value="needs_review">needs_review</option>
+        </select>
+        <input id="verification-category" type="text" placeholder="Kategori">
+        <input id="verification-reviewer" type="text" placeholder="Reviewer">
+        <input id="verification-evidence" type="text" placeholder="Ringkasan evidence">
+        <button class="primary" type="submit">Simpan Verifikasi</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>URL ID</th><th>Status</th><th>Kategori</th><th>Reviewer</th><th>Evidence</th></tr></thead>
+          <tbody id="verification-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="crawlers-page" class="page hidden">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Crawler</th><th>Member</th><th>Status</th><th>Duplikasi</th><th>Invalid</th><th>Aktivitas terakhir</th></tr></thead>
+          <tbody id="crawler-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

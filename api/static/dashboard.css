@@ -1,0 +1,114 @@
+:root {
+  --navy: #0b1727;
+  --blue: #1f66d1;
+  --line: #dfe7f1;
+  --muted: #667085;
+  --surface: #ffffff;
+  --background: #f4f7fb;
+  --danger: #a33d3d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--background);
+  color: #172033;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+.sidebar {
+  position: fixed;
+  width: 240px;
+  height: 100vh;
+  padding: 24px 16px;
+  background: var(--navy);
+  color: #fff;
+}
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--blue); font-weight: 800;
+}
+.brand small { display: block; margin-top: 3px; color: #aebbd0; }
+.sidebar nav { display: grid; gap: 6px; }
+.nav-item {
+  border: 0; border-radius: 8px; padding: 11px 12px;
+  background: transparent; color: #bac6d8; text-align: left; cursor: pointer;
+}
+.nav-item:hover, .nav-item.active { background: #1a2b42; color: #fff; }
+main { grid-column: 2; padding: 28px 32px 48px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+header h1 { margin: 2px 0 0; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.status { border-radius: 999px; padding: 7px 12px; font-size: 13px; }
+.status-neutral { background: #e7edf5; }
+.status-ok { background: #dff3e6; color: #1d6637; }
+.status-error { background: #fde1e1; color: var(--danger); }
+.warning {
+  margin-bottom: 18px; padding: 12px 14px;
+  border-left: 4px solid #db9a25; background: #fff8e8; color: #6d5318;
+}
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 14px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px; box-shadow: 0 3px 12px rgba(17, 36, 67, .04);
+}
+.stat-card strong { display: block; margin-top: 8px; font-size: 28px; }
+.stat-card span { color: var(--muted); font-size: 14px; }
+.toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
+.toolbar input, .toolbar select {
+  height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px;
+  background: #fff;
+}
+.toolbar input { min-width: 180px; }
+.primary {
+  border: 0; border-radius: 8px; padding: 0 16px;
+  background: var(--blue); color: #fff; cursor: pointer;
+}
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 14px; border-bottom: 1px solid #edf1f6; text-align: left; font-size: 14px; }
+th { color: var(--muted); background: #fafcff; font-weight: 600; }
+td a { color: var(--blue); text-decoration: none; }
+.hidden { display: none; }
+.architecture {
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 14px;
+}
+.architecture summary { cursor: pointer; color: #344054; font-weight: 600; }
+.flow-diagram { display: grid; gap: 10px; padding: 14px 4px 4px; }
+.flow-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.flow-node {
+  border: 1px solid #aebfd6;
+  border-radius: 8px;
+  background: #edf4ff;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #244873;
+}
+.primary-node { background: #1f66d1; color: #fff; border-color: #1f66d1; }
+.flow-arrow { color: #7a91ac; font-weight: 800; }
+.verification-form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr)) auto;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.verification-form input, .verification-form select {
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+}
+@media (max-width: 900px) {
+  body { grid-template-columns: 1fr; }
+  .sidebar { position: static; width: 100%; height: auto; }
+  main { grid-column: 1; padding: 20px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .toolbar { flex-wrap: wrap; }
+}
